@@ -471,6 +471,7 @@ services:
       - {type: bind, source: "${CONFIG_ROOT}/romarr", target: /config, bind: {create_host_path: false}}
       - {type: bind, source: "${DATA_ROOT}/media/roms", target: /roms, bind: {create_host_path: false}}
       - {type: bind, source: "${DATA_ROOT}/romarr/inbox", target: /downloads, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: "${DATA_ROOT}/romarr/staging", target: /staging, bind: {create_host_path: false}}
 
   questarr:
     <<: *common
