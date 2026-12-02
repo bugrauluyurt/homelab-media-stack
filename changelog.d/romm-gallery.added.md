@@ -1,0 +1,1 @@
+- Add an optional RomM artwork gallery that reads the ROMarr library without moving or modifying its files.

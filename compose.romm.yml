@@ -1,0 +1,55 @@
+# Optional read-only ROM gallery. Run as a separate Compose project.
+name: homelab-romm
+services:
+  romm:
+    image: rommapp/romm:5.4.1
+    restart: unless-stopped
+    mem_limit: 2g
+    ports: ["127.0.0.1:8086:8080"]
+    env_file:
+      - ${CONFIG_ROOT}/romm/app.env
+    environment:
+      DB_HOST: romm-db
+      DB_NAME: romm
+      DB_USER: romm
+      HASHEOUS_API_ENABLED: "true"
+      SCAN_WORKERS: "1"
+      WEB_SERVER_CONCURRENCY: "1"
+    depends_on:
+      romm-db:
+        condition: service_healthy
+    volumes:
+      - {type: bind, source: "${DATA_ROOT}/media/roms", target: /romm/library/roms, read_only: true, bind: {create_host_path: false}}
+      - romm-resources:/romm/resources
+      - romm-assets:/romm/assets
+      - romm-cache:/redis-data
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1:8080/api/heartbeat]
+      start_period: 90s
+      interval: 15s
+      timeout: 5s
+      retries: 6
+
+  romm-db:
+    image: mariadb:11.8@sha256:f9c8e1499321d4fef75cd16828bfa6e64a108710ab50c27a27e27812f22afc24
+    restart: unless-stopped
+    mem_limit: 768m
+    env_file:
+      - ${CONFIG_ROOT}/romm/db.env
+    environment:
+      MARIADB_DATABASE: romm
+      MARIADB_USER: romm
+    volumes:
+      - romm-db:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  romm-resources:
+  romm-assets:
+  romm-cache:
+  romm-db:

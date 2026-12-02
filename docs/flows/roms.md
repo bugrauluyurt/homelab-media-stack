@@ -15,6 +15,16 @@ Copy a ROM you own into `$DATA_ROOT/romarr/inbox`, use **Manual Import** to scan
 
 The lite install does not configure indexers or download clients. Leave automatic grabs off until an interactive test verifies category isolation, file paths and preservation of seeding. If adding a torrent client later, use the stack's qBittorrent behind Gluetun, not a downloader that bypasses the VPN.
 
+## Optional artwork gallery
+
+RomM is a separate Compose project and reads the same ROM library without write access. ROMarr remains responsible for imports. The gallery needs no downloader or access to the main Docker network.
+
+Create `$CONFIG_ROOT/romm/app.env` and `db.env` with permissions `0600`. Set `DB_PASSWD` in the app file and the same value as `MARIADB_PASSWORD` in the database file. Set a separate random `MARIADB_ROOT_PASSWORD` in the database file and a random `ROMM_AUTH_SECRET_KEY` in the app file. For IGDB, set `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` in the app file; Hasheous hash matching is also enabled. Never commit these files.
+
+With the media drive mounted, run `docker compose --env-file .env -f compose.romm.yml up -d --wait`. Claim the admin account locally on port 8086 before enabling tailnet access with `tailscale serve --bg --https=8086 http://127.0.0.1:8086`. Run a library scan in RomM to discover existing files and fetch metadata.
+
+RomM's database, artwork and assets are in separate named volumes, outside the standard settings snapshot. Back them up separately before relying on RomM for saves or other irreplaceable state. To stop the gallery, remove its Serve endpoint and run `docker compose --env-file .env -f compose.romm.yml down` without `-v`.
+
 ## Disable
 
 If enabled, remove just this Serve endpoint with `tailscale serve --https=6868 off`. Stop and remove ROMarr with `docker compose rm -sf romarr`; select an explicit profile list without `roms` to keep it from coming back on the next stack start. This leaves settings, inbox and imported ROMs intact.
