@@ -1,1 +1,0 @@
-- Add an optional ROMarr module for verifying and organizing a separate ROM library, without changing Questarr or the games download page.

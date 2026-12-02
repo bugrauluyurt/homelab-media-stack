@@ -1,1 +1,0 @@
-- Enable Playmatch and scheduled Quick Scans for RomM, and include its database, artwork and assets in settings backups.
