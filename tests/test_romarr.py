@@ -45,6 +45,8 @@ class RomarrComposeTests(unittest.TestCase):
             '/config': '/tmp/roms-config/romarr',
             '/roms': '/tmp/roms-data/media/roms',
             '/downloads': '/tmp/roms-data/romarr/inbox',
+            '/staging': '/tmp/roms-data/romarr/staging',
         })
         self.assertTrue(mounts['/downloads']['read_only'])
+        self.assertFalse(mounts['/staging'].get('read_only', False))
         self.assertTrue(all(not v['bind'].get('create_host_path', False) for v in mounts.values()))

@@ -1,0 +1,1 @@
+- Give ROMarr a separate writable staging folder for ROM Hub downloads while keeping the manual import inbox read-only.
