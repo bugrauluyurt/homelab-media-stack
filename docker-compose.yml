@@ -455,6 +455,22 @@ services:
 
   # ---- games profile: Questarr and the read-only SFTPGo download page ----
 
+  romarr:
+    container_name: romarr
+    image: ghcr.io/blizzhacker/romarr:1.21.0
+    profiles: [roms]
+    restart: unless-stopped
+    ports: ["127.0.0.1:6868:6868"]
+    environment:
+      <<: *common-env
+      ROMARR_INSTALL_PROFILE: lite
+      LIBRARY_KIND: folder
+      LIBRARY_PATH: /roms
+    volumes:
+      - {type: bind, source: "${CONFIG_ROOT}/romarr", target: /config, bind: {create_host_path: false}}
+      - {type: bind, source: "${DATA_ROOT}/media/roms", target: /roms, bind: {create_host_path: false}}
+      - {type: bind, source: "${DATA_ROOT}/romarr/inbox", target: /downloads, read_only: true, bind: {create_host_path: false}}
+
   questarr:
     <<: *common
     image: ghcr.io/doezer/questarr:latest
