@@ -193,6 +193,7 @@ From the home network without Tailscale, only Jellyfin (`http://<lan-ip>:8096`),
 | [Watching](docs/using/watching.md) | Players, Jellyfin's look and plugins, watching away from home, Plex |
 | [Music](docs/using/music.md) | Needle and Navidrome for listeners |
 | [Games](docs/using/games.md) | Questarr and the games download page |
+| [ROM playbook](docs/using/roms.md) | Download with ROMarr and browse with RomM |
 | [Dashboards](docs/using/dashboards.md) | Homepage, Glance, Grafana, Jellystat, JellyDash, Dozzle, Scrutiny, Uptime Kuma, ChangeDetection.io |
 | **Running it** | |
 | [Maintenance](docs/operations/maintenance.md) | Updates, Cleanuparr, drive care, common chores |

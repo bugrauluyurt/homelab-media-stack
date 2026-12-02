@@ -155,6 +155,44 @@ def stage_tree(root, into):
     return dbs
 
 
+def stage_romm(into):
+    compose = STACK / "compose.romm.yml"
+    secrets = CONFIG / "romm"
+    if not compose.is_file() or not any((secrets / name).exists() for name in ("app.env", "db.env")):
+        return False
+
+    command = ["docker", "compose", "--env-file", str(STACK / ".env"), "-f", str(compose)]
+
+    def container(service):
+        result = subprocess.run([*command, "ps", "--all", "--quiet", service], check=True,
+                                capture_output=True, text=True, timeout=30)
+        return result.stdout.strip()
+
+    gallery, database = container("romm"), container("romm-db")
+    if not gallery and not database:
+        return False
+    if not gallery or not database:
+        raise RuntimeError("RomM backup needs both the gallery and database containers")
+
+    into.mkdir()
+    dump = into / "database.sql"
+    with dump.open("wb") as output:
+        subprocess.run(["docker", "exec", database, "sh", "-ec",
+                        'export MYSQL_PWD="$MARIADB_PASSWORD"; exec mariadb-dump '
+                        '--user="$MARIADB_USER" --single-transaction --quick --no-tablespaces '
+                        '"$MARIADB_DATABASE"'], check=True, stdout=output, timeout=300)
+    if not dump.stat().st_size:
+        raise RuntimeError("RomM database dump is empty")
+
+    for directory in ("resources", "assets"):
+        destination = into / directory
+        destination.mkdir()
+        subprocess.run(["docker", "cp", f"{gallery}:/romm/{directory}/.", str(destination)],
+                       check=True, stdout=subprocess.DEVNULL, timeout=600)
+
+    return True
+
+
 def main(extra_tags):
     if not os.path.ismount(MOUNT):
         print("media drive not mounted; skipping backup")
@@ -201,6 +239,9 @@ def main(extra_tags):
             with open(STAGE / "jellystat.dump", "wb") as f:
                 subprocess.run(["docker", "exec", "jellystat-db", "pg_dump", "-U", ENV["JELLYSTAT_DB_USER"],
                                 "-d", "jfstat", "-Fc"], check=True, stdout=f)
+
+        if stage_romm(STAGE / "romm"):
+            print("staged RomM database, artwork and assets")
 
         tags = [a for t in ["arr-stack", *extra_tags] for a in ("--tag", t)]
         out = restic("backup", *tags, "--host", ENV["HOST_NAME"], str(STAGE)).stdout

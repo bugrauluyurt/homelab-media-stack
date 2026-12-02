@@ -40,6 +40,7 @@ these into `/var/tmp/arr-backup`, a private folder deleted after every run:
 | Terminal tool configs | `~/.config/managarr`, `~/.config/qbt-tui` of `STACK_USER` | Hand-made |
 | Hand-edited host files, when present | `/etc/fstab`, `/boot/firmware/cmdline.txt`, `/etc/docker/daemon.json`, `/etc/avahi/avahi-daemon.conf`, `~/.ssh/authorized_keys` | A reinstall would lose them ([host changes](../operations/host.md)) |
 | Jellystat's watch history | `pg_dump -Fc` of the `jfstat` database in `jellystat-db` | Only while the `stats` module is on |
+| RomM gallery | Transactional MariaDB dump, artwork and assets; the live database files and cache are not copied | While the separate RomM Compose project is deployed |
 
 The optional VPN failover pool in `$CONFIG_ROOT/gluetun/verified-servers` is included. Restore
 both JSON files together with `.env` and the repository's failover preset, seed, and startup wrapper before
@@ -179,6 +180,7 @@ Everything sits under the staging path it was backed up from:
 | `/var/tmp/arr-backup/home/managarr/`, `home/qbt-tui/` | `~/.config/managarr`, `~/.config/qbt-tui` |
 | `/var/tmp/arr-backup/host/...` | The host files, under their full path (`host/etc/fstab`, `host/home/<user>/.ssh/authorized_keys`) |
 | `/var/tmp/arr-backup/jellystat.dump` | Jellystat's database |
+| `/var/tmp/arr-backup/romm/` | RomM's `database.sql`, `resources/` (artwork) and `assets/` |
 
 Staged files are written by root, so restored files belong to root until you give them back.
 
