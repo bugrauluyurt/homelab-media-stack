@@ -23,6 +23,7 @@ class RomarrComposeTests(unittest.TestCase):
         self.assertNotIn('questarr', selected)
         service = selected['romarr']
         self.assertEqual(service['profiles'], ['roms'])
+        self.assertGreater(int(service['mem_limit']), 0)
         self.assertRegex(service['image'], r'^ghcr\.io/blizzhacker/romarr:\d+\.\d+\.\d+$')
         self.assertEqual(len(service['ports']), 1)
         port = service['ports'][0]
