@@ -20,6 +20,10 @@ class RommComposeTests(unittest.TestCase):
         self.assertNotIn('ports', database)
         self.assertEqual(len(gallery['ports']), 1)
         self.assertEqual(gallery['ports'][0]['host_ip'], '127.0.0.1')
+        settings = gallery['environment']
+        self.assertEqual(settings['PLAYMATCH_API_ENABLED'], 'true')
+        self.assertEqual(settings['ENABLE_SCHEDULED_RESCAN'], 'true')
+        self.assertEqual(settings['SCHEDULED_RESCAN_CRON'], '*/30 * * * *')
         mounts = [v for v in gallery['volumes'] if v['type'] == 'bind']
         self.assertEqual(len(mounts), 1)
         self.assertEqual(mounts[0]['source'], '/tmp/romm-data/media/roms')

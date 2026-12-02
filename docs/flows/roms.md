@@ -23,7 +23,9 @@ Create `$CONFIG_ROOT/romm/app.env` and `db.env` with permissions `0600`. Set `DB
 
 With the media drive mounted, run `docker compose --env-file .env -f compose.romm.yml up -d --wait`. Claim the admin account locally on port 8086 before enabling tailnet access with `tailscale serve --bg --https=8086 http://127.0.0.1:8086`. Run a library scan in RomM to discover existing files and fetch metadata.
 
-RomM's database, artwork and assets are in separate named volumes, outside the standard settings snapshot. Back them up separately before relying on RomM for saves or other irreplaceable state. To stop the gallery, remove its Serve endpoint and run `docker compose --env-file .env -f compose.romm.yml down` without `-v`.
+RomM runs a built-in Quick Scan every 30 minutes. Playmatch and Hasheous can look up ROM file hashes, not the ROM files themselves, for metadata matching. This does not enable automatic downloads in ROMarr.
+
+`stack-backup` includes a transactional MariaDB dump and copies of RomM's artwork and assets. It does not copy the live database files, Redis cache or ROMs. The media mirror covers the ROM folder separately. To stop the gallery, remove its Serve endpoint and run `docker compose --env-file .env -f compose.romm.yml down` without `-v`.
 
 ## Disable
 

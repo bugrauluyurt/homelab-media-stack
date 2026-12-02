@@ -478,6 +478,7 @@ Backs up the stack's settings (never media) with restic. It stages:
 - `$CONFIG_ROOT`, including the imported `gluetun/verified-servers` pool, skipping what the apps rebuild or fetch again (logs, caches, transcodes, the apps' own backup folders, crash reports, codecs, media metadata and artwork, Python venvs, Grafana plugins, Recyclarr resources, Scrutiny's InfluxDB, gluetun's default `servers` cache, Jellystat's Postgres folder, Jellyfin's extracted subtitles), sockets, log files and live database side files, and copying every SQLite database through SQLite's online backup API;
 - `.env`, the stack user's `~/.config/managarr` and `~/.config/qbt-tui`, and `$STATE`;
 - a `pg_dump` of Jellystat's database when the stats module is on;
+- a transactional MariaDB dump and copies of artwork and assets when the separate RomM project is deployed;
 - the Calibre catalogue at `$DATA_ROOT/media/books/metadata.db` through SQLite's online backup API when the books module is on (book files remain excluded);
 - the hand-made host files `/etc/fstab`, `/boot/firmware/cmdline.txt`, `/etc/docker/daemon.json`, `/etc/avahi/avahi-daemon.conf` and the stack user's `~/.ssh/authorized_keys`.
 

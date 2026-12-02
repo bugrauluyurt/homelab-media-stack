@@ -13,6 +13,9 @@ services:
       DB_NAME: romm
       DB_USER: romm
       HASHEOUS_API_ENABLED: "true"
+      PLAYMATCH_API_ENABLED: "true"
+      ENABLE_SCHEDULED_RESCAN: "true"
+      SCHEDULED_RESCAN_CRON: "*/30 * * * *"
       SCAN_WORKERS: "1"
       WEB_SERVER_CONCURRENCY: "1"
     depends_on:
