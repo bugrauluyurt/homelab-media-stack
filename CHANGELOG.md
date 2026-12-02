@@ -7,6 +7,17 @@ a minor version adds features, and a patch fixes bugs. A change records its entr
 next version, and merging the release pull request writes the entries here and publishes it
 ([how releases work](docs/operations/releasing.md)).
 
+## 3.6.0 - 2026-12-02
+
+### Added
+- Sync Obsidian vaults across desktop and mobile devices using an optional WebDAV service on your tailnet.
+- Prowlarr can download from its own search page: `configure-arr.py` adds qBittorrent and SABnzbd
+  to it. Console and PC games go to the `games` category, where Questarr finds them; everything
+  else goes to a new `prowlarr` category.
+- Add an optional ROMarr module for verifying and organizing a separate ROM library, without changing Questarr or the games download page.
+- Add an optional RomM artwork gallery that reads the ROMarr library without moving or modifying its files.
+- Enable Playmatch and scheduled Quick Scans for RomM, and include its database, artwork and assets in settings backups.
+
 ## 3.5.0 - 2026-10-25
 
 ### Added
