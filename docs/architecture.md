@@ -276,6 +276,7 @@ Logins in capitals are keys in `.env`.
 | Navidrome | music | 4533 | you | `NAVIDROME_USER` / `NAVIDROME_PASS` | Music server |
 | Needle | music | 4535, HTTPS through Tailscale Serve | you, viewers | Navidrome account | Music player |
 | Questarr | games | 5000 | you, viewers | `admin` / `QUESTARR_PASSWORD` | Games |
+| ROMarr | roms | 6868 (loopback) | host; tailnet via optional Tailscale Serve | Password set on first use | Verify and organize a separate ROM library |
 | SFTPGo | games | 8090 web, 2022 SFTP (IPv4 only) | home (8090), you, viewers | `GAMES_USER` / `GAMES_PASSWORD`; viewers get their own | Read-only game downloads |
 | Plex | plex | 32400, host network | you | Your Plex account, claimed with `PLEX_CLAIM` | Optional second media server |
 | Homepage | dashboards | 3000 | you | None (Host allow-list) | Dashboard with live widgets |

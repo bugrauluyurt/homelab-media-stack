@@ -116,6 +116,7 @@ The core always runs. Each module is a Compose profile you switch on with
 | Core | always on | gluetun, qBittorrent, SABnzbd, Prowlarr, Radarr, Sonarr, Bazarr, Seerr, Jellyfin, Recyclarr, Byparr, Cleanuparr, socket-proxy |
 | Music | `music` | Lidarr, slskd, Navidrome, Needle |
 | Games | `games` | Questarr, SFTPGo |
+| [ROM library](docs/flows/roms.md) | `roms` | ROMarr |
 | Monitoring | `monitoring` | Prometheus, Grafana, node-exporter, Scraparr, Uptime Kuma, Scrutiny, Dozzle |
 | Stats | `stats` | Jellystat (with its Postgres), JellyDash |
 | Dashboards | `dashboards` | Homepage, Glance, ChangeDetection.io |
