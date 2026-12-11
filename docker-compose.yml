@@ -460,6 +460,7 @@ services:
     image: ghcr.io/blizzhacker/romarr:1.21.0
     profiles: [roms]
     restart: unless-stopped
+    mem_limit: 1g
     ports: ["127.0.0.1:6868:6868"]
     environment:
       <<: *common-env

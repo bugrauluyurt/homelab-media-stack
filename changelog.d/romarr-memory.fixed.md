@@ -1,0 +1,1 @@
+- Limit ROMarr to 1 GiB of memory so library scans do not run without a container memory cap.
